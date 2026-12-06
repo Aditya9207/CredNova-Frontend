@@ -769,37 +769,39 @@ export default function LandingPage() {
               { label: "About", href: "#stats" },
               { label: "How it works", href: "#how-it-works" },
               { label: "Features", href: "#features" },
-              { label: "Demo", href: "#demo" },
-            ].map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToTarget(item.href);
-                }}
-                className="group relative text-[11px] font-medium uppercase tracking-[0.08em] no-underline py-1"
-                style={{ color: "var(--cn-ink)" }}
-              >
-                {item.label}
-                <span className="absolute left-0 bottom-0 w-full h-[1.5px] bg-[#14110F] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-200" />
-              </a>
-            ))}
+              { label: "Demo", to: "/sign-in" },
+            ].map((item) =>
+              item.to ? (
+                <Link
+                  key={item.label}
+                  to={item.to}
+                  className="group relative text-[11px] font-medium uppercase tracking-[0.08em] no-underline py-1"
+                  style={{ color: "var(--cn-ink)" }}
+                >
+                  {item.label}
+                  <span className="absolute left-0 bottom-0 w-full h-[1.5px] bg-[#14110F] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-200" />
+                </Link>
+              ) : (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    if (item.href) scrollToTarget(item.href);
+                  }}
+                  className="group relative text-[11px] font-medium uppercase tracking-[0.08em] no-underline py-1"
+                  style={{ color: "var(--cn-ink)" }}
+                >
+                  {item.label}
+                  <span className="absolute left-0 bottom-0 w-full h-[1.5px] bg-[#14110F] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-200" />
+                </a>
+              )
+            )}
           </nav>
 
           <div className="flex items-center gap-5">
-            <Link
-              to="/sign-in"
-              className="inline-flex items-center h-[44px] text-sm font-medium no-underline transition-opacity hover:opacity-70"
-              style={{ color: "var(--cn-ink)" }}
-            >
+            <MagneticPillButton to="/sign-in" reducedMotion={reducedMotion}>
               Sign in
-            </Link>
-            <MagneticPillButton to="/credit-ai" reducedMotion={reducedMotion}>
-              <span className="inline-flex items-center gap-1.5">
-                Get started
-                <ArrowRight size={14} className="transition-transform duration-200 group-hover:translate-x-1" />
-              </span>
             </MagneticPillButton>
           </div>
         </div>
@@ -853,7 +855,7 @@ export default function LandingPage() {
                 style={{ opacity: reducedMotion ? 1 : heroSubOpacity }}
                 className="cn-hero-fade cn-hero-fade--cta mt-8 flex flex-wrap items-center gap-6"
               >
-                <MagneticPillButton to="/credit-ai" reducedMotion={reducedMotion}>
+                <MagneticPillButton to="/sign-in" reducedMotion={reducedMotion}>
                   Check your score
                 </MagneticPillButton>
                 <button
@@ -1343,7 +1345,7 @@ export default function LandingPage() {
                   className="absolute inset-0 rounded-full border-2 border-[#14110F] pointer-events-none"
                 />
               )}
-              <MagneticPillButton to="/credit-ai" reducedMotion={reducedMotion}>
+              <MagneticPillButton to="/sign-in" reducedMotion={reducedMotion}>
                 Start your analysis
               </MagneticPillButton>
             </div>

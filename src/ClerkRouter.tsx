@@ -1,5 +1,6 @@
 import React from "react";
 import { ClerkProvider } from "@clerk/clerk-react";
+import { credNovaClerkAppearance } from "./lib/credNovaClerkAppearance";
 
 interface ClerkWithRouterProps {
   children: React.ReactNode;
@@ -10,6 +11,7 @@ export function ClerkWithRouter({ children, publishableKey }: ClerkWithRouterPro
   return (
     <ClerkProvider
       publishableKey={publishableKey}
+      appearance={credNovaClerkAppearance}
       signInFallbackRedirectUrl="/redirector"
       signUpFallbackRedirectUrl="/redirector"
       afterSignOutUrl="/"
