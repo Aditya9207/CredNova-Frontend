@@ -160,21 +160,18 @@ export default function StatementAnalysisSection({
 
       {/* Chart */}
       <div
-        className="wirely-card"
+        className="lisso-card"
         style={{
-          padding: "20px 20px 16px",
-          background: "linear-gradient(180deg, #1e293b 0%, #0f172a 100%)",
-          border: "1px solid rgba(148, 163, 184, 0.15)",
-          color: "#e2e8f0",
+          padding: 24,
           position: "relative",
           overflow: "hidden",
         }}
       >
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
-          <span style={{ fontSize: 13, fontWeight: 600, color: "#94a3b8" }}>Monthly credits vs debits</span>
-          <div style={{ display: "flex", gap: 14, fontSize: 12, color: "#cbd5e1" }}>
-            <span><span style={{ display: "inline-block", width: 10, height: 10, background: "#22c55e", borderRadius: 2, marginRight: 5 }} />Credits</span>
-            <span><span style={{ display: "inline-block", width: 10, height: 10, background: "#ef4444", borderRadius: 2, marginRight: 5 }} />Debits</span>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
+          <span style={{ fontSize: 13, fontWeight: 600, color: "#7A7570" }}>Monthly credits vs debits</span>
+          <div style={{ display: "flex", gap: 14, fontSize: 12, color: "#14110F" }}>
+            <span><span style={{ display: "inline-block", width: 10, height: 10, background: "#14110F", borderRadius: 3, marginRight: 5 }} />Credits</span>
+            <span><span style={{ display: "inline-block", width: 10, height: 10, background: "#FFB38A", borderRadius: 3, marginRight: 5 }} />Debits</span>
           </div>
         </div>
 
@@ -239,10 +236,8 @@ export default function StatementAnalysisSection({
                     width: "40%",
                     maxWidth: 16,
                     height: ch > 0 ? ch : 3,
-                    background: ch > 0
-                      ? "linear-gradient(180deg, #4ade80, #22c55e)"
-                      : "rgba(34,197,94,0.2)",
-                    borderRadius: "3px 3px 0 0",
+                    background: ch > 0 ? "#14110F" : "rgba(20,17,15,0.12)",
+                    borderRadius: "8px 8px 0 0",
                     transition: "height 0.25s ease",
                   }}
                 />
@@ -252,10 +247,8 @@ export default function StatementAnalysisSection({
                     width: "40%",
                     maxWidth: 16,
                     height: dh > 0 ? dh : 3,
-                    background: dh > 0
-                      ? "linear-gradient(180deg, #f87171, #ef4444)"
-                      : "rgba(239,68,68,0.2)",
-                    borderRadius: "3px 3px 0 0",
+                    background: dh > 0 ? "#FFB38A" : "rgba(255,179,138,0.25)",
+                    borderRadius: "8px 8px 0 0",
                     transition: "height 0.25s ease",
                   }}
                 />

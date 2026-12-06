@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
+import "../../styles/dashboard-theme.css";
 import { useClerk, useUser, UserButton } from "@clerk/clerk-react";
 import { toast } from "sonner";
 import {
@@ -790,7 +791,7 @@ export default function CreditAIApplyPage() {
           </div>
           <div className="md:col-span-2">
             <label className={labelCls}>Current residential address</label>
-            <div className="rounded-[18px] border border-[#E4EAF4] focus-within:border-[#5B5FEF] focus-within:ring-[5px] focus-within:ring-[rgba(91,95,239,0.10)] bg-[#ffffff] p-1">
+            <div className="rounded-[18px] border border-[#E4EAF4] focus-within:border-[#E8703A] focus-within:ring-[5px] focus-within:ring-[rgba(91,95,239,0.10)] bg-[#ffffff] p-1">
               <MapPin className="inline ml-3 text-[#A6B1C6] align-top mt-3" size={18} />
               <textarea
                 className="w-[calc(100%-2.5rem)] align-top bg-transparent border-none focus:ring-0 py-3 px-2 text-[16px] text-[#0F172A] outline-none min-h-[100px] resize-y"
@@ -807,7 +808,7 @@ export default function CreditAIApplyPage() {
               style={{ borderColor: "#E4EAF4" }}>
               <input
                 type="checkbox"
-                className="mt-1 h-4 w-4 shrink-0 rounded border-[#94a3b8] text-[#5B5FEF] focus:ring-[#5B5FEF]"
+                className="mt-1 h-4 w-4 shrink-0 rounded border-[#94a3b8] text-[#E8703A] focus:ring-[#E8703A]"
                 checked={formData.no_cibil_score}
                 onChange={() => {
                   setFormData((prev) => ({
@@ -1003,7 +1004,7 @@ export default function CreditAIApplyPage() {
               <p className="wirely-caption mb-2">
                 This address is visible to the admin when scheduling a field visit.
               </p>
-              <div className="rounded-[18px] border border-[#E4EAF4] focus-within:border-[#5B5FEF] focus-within:ring-[5px] focus-within:ring-[rgba(91, 95, 239, 0.10)] bg-[#FFFFFF] p-1">
+              <div className="rounded-[18px] border border-[#E4EAF4] focus-within:border-[#E8703A] focus-within:ring-[5px] focus-within:ring-[rgba(91, 95, 239, 0.10)] bg-[#FFFFFF] p-1">
                 <MapPin className="inline ml-3 text-[#A6B1C6] align-top mt-3" size={18} />
                 <textarea
                   className="w-[calc(100%-2.5rem)] align-top bg-transparent border-none focus:ring-0 py-3 px-2 text-[16px] text-[#0F172A] outline-none min-h-[96px] resize-y"
@@ -1121,7 +1122,7 @@ export default function CreditAIApplyPage() {
   );
 
   return (
-    <div className="wirely-root wirely-layout">
+    <div className="wirely-root wirely-layout cred-dash-scope">
       <input
         ref={fileInputRef}
         type="file"
@@ -1324,8 +1325,8 @@ export default function CreditAIApplyPage() {
                       {step > s ? (
                         <CheckCircle2 size={14} className="text-emerald-500" />
                       ) : step === s ? (
-                        <div className="w-3.5 h-3.5 rounded-full border-2 border-[#5B5FEF] flex items-center justify-center">
-                          <div className="w-1.5 h-1.5 rounded-full bg-[#5B5FEF]" />
+                        <div className="w-3.5 h-3.5 rounded-full border-2 border-[#E8703A] flex items-center justify-center">
+                          <div className="w-1.5 h-1.5 rounded-full bg-[#E8703A]" />
                         </div>
                       ) : (
                         <div className="w-3.5 h-3.5 rounded-full border border-gray-300" />
@@ -1338,7 +1339,7 @@ export default function CreditAIApplyPage() {
 
               {/* Tips */}
               <div className="wirely-form-card-mobile" style={{ background: "linear-gradient(135deg, rgba(91, 95, 239, 0.05) 0%, rgba(124, 107, 255, 0.05) 100%)", borderColor: "rgba(91, 95, 239, 0.1)" }}>
-                <div className="flex items-center gap-2 mb-2 text-[#5B5FEF]">
+                <div className="flex items-center gap-2 mb-2 text-[#E8703A]">
                   <Lightbulb size={16} />
                   <h4 className="text-xs font-bold uppercase tracking-wider">Pro Tip</h4>
                 </div>
@@ -1388,7 +1389,7 @@ export default function CreditAIApplyPage() {
             {/* Desktop Topbar */}
             <div className="wirely-topbar">
               <div className="wirely-breadcrumb">
-                <span className="text-[#5B5FEF] font-semibold" style={{ color: "var(--wirely-accent)" }}>New application</span> <span>&gt;</span> Create assessment
+                <span className="text-[#E8703A] font-semibold" style={{ color: "var(--wirely-accent)" }}>New application</span> <span>&gt;</span> Create assessment
               </div>
               <div className="wirely-topbar__right">
                 <button type="button" className="flex items-center gap-2 px-4 py-2 border border-gray-200 rounded-full bg-white text-sm text-gray-600 hover:bg-gray-50 transition-colors" style={{ cursor: "pointer" }}>
@@ -1465,14 +1466,14 @@ export default function CreditAIApplyPage() {
                           <defs>
                             <linearGradient id="cardGrad" x1="0" y1="0" x2="180" y2="120" gradientUnits="userSpaceOnUse">
                               <stop offset="0%" stopColor="#A78BFA" stopOpacity="0.8"/>
-                              <stop offset="100%" stopColor="#5B5FEF" stopOpacity="0.95"/>
+                              <stop offset="100%" stopColor="#E8703A" stopOpacity="0.95"/>
                             </linearGradient>
                             <linearGradient id="shieldGrad" x1="130" y1="10" x2="160" y2="40" gradientUnits="userSpaceOnUse">
                               <stop offset="0%" stopColor="#34D399"/>
                               <stop offset="100%" stopColor="#059669"/>
                             </linearGradient>
                             <filter id="cardShadow" x="-10" y="-10" width="200" height="140" filterUnits="userSpaceOnUse">
-                              <feDropShadow dx="0" dy="8" stdDeviation="12" floodColor="#5B5FEF" floodOpacity="0.25"/>
+                              <feDropShadow dx="0" dy="8" stdDeviation="12" floodColor="#E8703A" floodOpacity="0.25"/>
                             </filter>
                           </defs>
                           {/* Card Base */}
@@ -1604,8 +1605,8 @@ export default function CreditAIApplyPage() {
                     {step > s ? (
                       <CheckCircle2 size={18} className="text-emerald-500 shrink-0" />
                     ) : step === s ? (
-                      <div className="w-[18px] h-[18px] rounded-full border-2 border-[#5B5FEF] flex items-center justify-center shrink-0 shadow-[0_0_8px_rgba(91,95,239,0.3)]">
-                        <div className="w-2 h-2 rounded-full bg-[#5B5FEF]" />
+                      <div className="w-[18px] h-[18px] rounded-full border-2 border-[#E8703A] flex items-center justify-center shrink-0 shadow-[0_0_8px_rgba(91,95,239,0.3)]">
+                        <div className="w-2 h-2 rounded-full bg-[#E8703A]" />
                       </div>
                     ) : (
                       <div className="w-[18px] h-[18px] rounded-full border-2 border-[#D9E2F2] shrink-0" />
@@ -1627,9 +1628,9 @@ export default function CreditAIApplyPage() {
             {/* Tips Card with Hover Expansion */}
             <div className="wirely-side-card wirely-side-card--tip flex flex-col gap-3">
               <div className="flex gap-4 items-start">
-                <Lightbulb size={24} className="text-[#5B5FEF] shrink-0" style={{ color: "var(--wirely-accent)" }} />
+                <Lightbulb size={24} className="text-[#E8703A] shrink-0" style={{ color: "var(--wirely-accent)" }} />
                 <div>
-                  <h4 className="wirely-card-title text-[18px] text-[#5B5FEF] mb-1" style={{ color: "var(--wirely-accent)" }}>Pro Tip</h4>
+                  <h4 className="wirely-card-title text-[18px] text-[#E8703A] mb-1" style={{ color: "var(--wirely-accent)" }}>Pro Tip</h4>
                   <p className="text-xs text-[#64748B] leading-relaxed">
                     {sidebarInfo.tip}
                   </p>
@@ -1678,11 +1679,11 @@ export default function CreditAIApplyPage() {
                 {cameraError}
               </div>
             )}
-            <div className="w-[85vw] max-w-[400px] aspect-[1.58] border-2 border-dashed border-[#5B5FEF] rounded-2xl relative shadow-[0_0_0_9999px_rgba(0,0,0,0.6)]">
-              <div className="absolute top-0 left-0 w-6 h-6 border-t-4 border-l-4 border-[#5B5FEF] rounded-tl-lg -mt-[3px] -ml-[3px]"></div>
-              <div className="absolute top-0 right-0 w-6 h-6 border-t-4 border-r-4 border-[#5B5FEF] rounded-tr-lg -mt-[3px] -mr-[3px]"></div>
-              <div className="absolute bottom-0 left-0 w-6 h-6 border-b-4 border-l-4 border-[#5B5FEF] rounded-bl-lg -mb-[3px] -ml-[3px]"></div>
-              <div className="absolute bottom-0 right-0 w-6 h-6 border-b-4 border-r-4 border-[#5B5FEF] rounded-br-lg -mb-[3px] -mr-[3px]"></div>
+            <div className="w-[85vw] max-w-[400px] aspect-[1.58] border-2 border-dashed border-[#E8703A] rounded-2xl relative shadow-[0_0_0_9999px_rgba(0,0,0,0.6)]">
+              <div className="absolute top-0 left-0 w-6 h-6 border-t-4 border-l-4 border-[#E8703A] rounded-tl-lg -mt-[3px] -ml-[3px]"></div>
+              <div className="absolute top-0 right-0 w-6 h-6 border-t-4 border-r-4 border-[#E8703A] rounded-tr-lg -mt-[3px] -mr-[3px]"></div>
+              <div className="absolute bottom-0 left-0 w-6 h-6 border-b-4 border-l-4 border-[#E8703A] rounded-bl-lg -mb-[3px] -ml-[3px]"></div>
+              <div className="absolute bottom-0 right-0 w-6 h-6 border-b-4 border-r-4 border-[#E8703A] rounded-br-lg -mb-[3px] -mr-[3px]"></div>
             </div>
             <div className="bg-black/75 text-white/90 text-[11px] px-4 py-2 rounded-lg text-center max-w-[280px] mb-24">
               Hold steady. Ensure details are clearly visible and there is no glare.

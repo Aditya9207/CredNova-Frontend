@@ -1,7 +1,4 @@
-import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell, CartesianGrid } from "recharts";
 import { Activity, Zap } from "lucide-react";
-
-const BAR_COLORS = ["#5B87B7", "#4CAFA0", "#f59e0b", "#ef4444", "#8b5cf6", "#06b6d4", "#ec4899"];
 
 type ModelOut = {
   credit_score: number;
@@ -20,7 +17,6 @@ function num(v: unknown, fallback = 0): number {
   return Number.isFinite(n) ? n : fallback;
 }
 
-/** Comparable 0–100 scale for bar chart (illustrative, not model internals). */
 function buildNormalizedFeatureRows(payload: Record<string, unknown>) {
   const cibil = num(payload.CIBIL_score);
   const util = num(payload.credit_utilization);
@@ -29,21 +25,14 @@ function buildNormalizedFeatureRows(payload: Record<string, unknown>) {
   const age = num(payload.age);
   const income = num(payload.annual_income);
 
-  const rows = [
-    { key: "CIBIL (or proxy)", short: "CIBIL", raw: cibil, norm: Math.min(100, (cibil / 900) * 100), unit: "pts" },
-    { key: "Credit utilisation", short: "Util", raw: util, norm: Math.min(100, util * 100), unit: "ratio" },
-    { key: "Cash txn ratio", short: "Cash", raw: cash, norm: Math.min(100, cash * 100), unit: "ratio" },
-    { key: "UPI / month", short: "UPI/mo", raw: upi, norm: Math.min(100, upi * 2.5), unit: "count" },
-    { key: "Age", short: "Age", raw: age, norm: Math.min(100, age), unit: "years" },
-    {
-      key: "Income (scaled)",
-      short: "Income",
-      raw: income,
-      norm: Math.min(100, (income / 2_000_000) * 100),
-      unit: "INR",
-    },
+  return [
+    { key: "CIBIL (or proxy)", short: "CIBIL", raw: cibil, norm: Math.min(100, (cibil / 900) * 100) },
+    { key: "Credit utilisation", short: "Util", raw: util, norm: Math.min(100, util * 100) },
+    { key: "Cash txn ratio", short: "Cash", raw: cash, norm: Math.min(100, cash * 100) },
+    { key: "UPI / month", short: "UPI/mo", raw: upi, norm: Math.min(100, upi * 2.5) },
+    { key: "Age", short: "Age", raw: age, norm: Math.min(100, age) },
+    { key: "Income (scaled)", short: "Income", raw: income, norm: Math.min(100, (income / 2_000_000) * 100) },
   ];
-  return rows;
 }
 
 export default function MlScoringCharts({ modelPayload, modelOutput, statementMetrics }: Props) {
@@ -51,157 +40,79 @@ export default function MlScoringCharts({ modelPayload, modelOutput, statementMe
   const chartRows = buildNormalizedFeatureRows(payload);
   const monthlyUpi = num(statementMetrics?.monthly_upi);
   const cashRatio = num(statementMetrics?.cash_transaction_ratio);
+  const riskPct = Number.isFinite(modelOutput.risk_probability)
+    ? `${(modelOutput.risk_probability * 100).toFixed(1)}%`
+    : "—";
 
   return (
-    <div
-      className="wirely-card"
-      style={{
-        marginBottom: 24,
-        padding: 20,
-        background: "linear-gradient(180deg, #fafbfc 0%, #f1f5f9 100%)",
-        borderColor: "rgba(148, 163, 184, 0.4)",
-      }}
-    >
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <Activity size={22} className="text-[#5B5FEF]" />
-          <div>
-            <h2 className="wirely-card__title" style={{ margin: 0, fontSize: 17 }}>
-              ML scoring branch
-            </h2>
-            <p style={{ margin: "4px 0 0", fontSize: 13, color: "var(--wirely-text-muted)" }}>
-              Inputs merged locally from form + statement → remote model output below.
-            </p>
+    <div className="lisso-card">
+      <div className="flex items-center justify-between gap-3 mb-4">
+        <div className="flex items-center gap-2">
+          <Activity size={16} className="text-[#14110F]" />
+          <h3 className="text-[16px] font-semibold text-[#14110F] m-0">ML scoring branch</h3>
+        </div>
+        <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#EFEDEA] text-[#7A7570]">
+          Remote /predict
+        </span>
+      </div>
+
+      {/* Three equal stat tiles */}
+      <div className="grid grid-cols-3 gap-3 mb-4">
+        <div className="p-3.5 rounded-2xl bg-[#EFEDEA]/60 border border-[#E6E2DD]">
+          <div className="text-[11px] text-[#7A7570]">Model score</div>
+          <div className="cn-display text-2xl font-bold text-[#14110F] tabular-nums mt-0.5">
+            {modelOutput.credit_score}
           </div>
         </div>
-        <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
-          <div
-            style={{
-              padding: "10px 14px",
-              borderRadius: 10,
-              background: "#fff",
-              border: "1px solid rgba(91, 135, 183, 0.35)",
-              minWidth: 120,
-            }}
-          >
-            <div className="wirely-kpi__label">Model score</div>
-            <div style={{ fontSize: 22, fontWeight: 700, color: "#0f172a" }}>
-              {typeof modelOutput.credit_score === "number" && !isNaN(modelOutput.credit_score)
-                ? modelOutput.credit_score
-                : "—"}
-            </div>
+        <div className="p-3.5 rounded-2xl bg-[#EFEDEA]/60 border border-[#E6E2DD]">
+          <div className="text-[11px] text-[#7A7570]">Est. risk</div>
+          <div className="cn-display text-2xl font-bold text-[#DC2626] tabular-nums mt-0.5">
+            {riskPct}
           </div>
-          <div
-            style={{
-              padding: "10px 14px",
-              borderRadius: 10,
-              background: "#fff",
-              border: "1px solid rgba(239, 68, 68, 0.25)",
-              minWidth: 120,
-            }}
-          >
-            <div className="wirely-kpi__label">Est. risk</div>
-            <div style={{ fontSize: 22, fontWeight: 700, color: "#b91c1c" }}>
-              {typeof modelOutput.risk_probability === "number" && !isNaN(modelOutput.risk_probability)
-                ? `${(modelOutput.risk_probability * 100).toFixed(1)}%`
-                : "—"}
-            </div>
-          </div>
-          <div
-            style={{
-              padding: "10px 14px",
-              borderRadius: 10,
-              background: "#fff",
-              border: "1px solid rgba(100, 116, 139, 0.35)",
-              minWidth: 100,
-            }}
-          >
-            <div className="wirely-kpi__label">Band</div>
-            <div style={{ fontSize: 16, fontWeight: 600, color: "#0f172a" }}>
-              {modelOutput.risk_level || "—"}
-            </div>
+        </div>
+        <div className="p-3.5 rounded-2xl bg-[#EFEDEA]/60 border border-[#E6E2DD]">
+          <div className="text-[11px] text-[#7A7570]">Band</div>
+          <div className="cn-display text-2xl font-bold text-[#14110F] mt-0.5">
+            {modelOutput.risk_level}
           </div>
         </div>
       </div>
 
-      {statementMetrics && (monthlyUpi > 0 || cashRatio > 0) ? (
-        <div
-          style={{
-            marginTop: 16,
-            padding: "12px 14px",
-            borderRadius: 10,
-            background: "rgba(91, 135, 183, 0.08)",
-            fontSize: 13,
-            color: "#334155",
-            display: "flex",
-            alignItems: "center"
-          }}
-        >
-          <Zap size={16} className="text-[#5b87b7] mr-2" />
-          <span>
-            Statement-derived signals:{" "}
-            <strong>{monthlyUpi.toFixed(1)}</strong> UPI-like txns / mo · cash ratio{" "}
-            <strong>{(cashRatio * 100).toFixed(1)}%</strong>
-          </span>
-        </div>
-      ) : null}
+      {/* Signals strip */}
+      <div className="flex flex-wrap items-center gap-4 px-3.5 py-2.5 rounded-xl bg-[#EFEDEA]/50 border border-[#E6E2DD] mb-5 text-xs text-[#7A7570]">
+        <span className="inline-flex items-center gap-1.5">
+          <Zap size={13} className="text-[#14110F]" />
+          UPI / month: <strong className="text-[#14110F] tabular-nums">{monthlyUpi}</strong>
+        </span>
+        <span>
+          Cash ratio: <strong className="text-[#14110F] tabular-nums">{(cashRatio * 100).toFixed(1)}%</strong>
+        </span>
+      </div>
 
-      <div style={{ marginTop: 20 }}>
-        <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.06em", color: "#64748b", marginBottom: 8 }}>
-          FEATURE MIX (0–100 illustrative scale)
+      {/* Feature mix bars */}
+      <div>
+        <div className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#7A7570] mb-3">
+          Feature mix (0–100 illustrative scale)
         </div>
-        <div style={{ width: "100%", height: 280 }}>
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={chartRows} layout="vertical" margin={{ top: 4, right: 16, left: 4, bottom: 4 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" horizontal={false} />
-              <XAxis type="number" domain={[0, 100]} tick={{ fontSize: 11 }} />
-              <YAxis
-                type="category"
-                dataKey="short"
-                width={72}
-                tick={{ fontSize: 12, fill: "#475569" }}
-                axisLine={false}
-                tickLine={false}
-              />
-              <Tooltip
-                cursor={{ fill: "rgba(91, 135, 183, 0.06)" }}
-                content={({ active, payload }) => {
-                  if (!active || !payload?.length) return null;
-                  const row = payload[0].payload as (typeof chartRows)[number];
-                  let detail = "";
-                  if (row.unit === "INR") detail = `₹${Math.round(row.raw).toLocaleString("en-IN")}`;
-                  else if (row.unit === "ratio") detail = `${(row.raw * 100).toFixed(1)}%`;
-                  else detail = String(row.raw);
-                  return (
+        <div className="space-y-3">
+          {chartRows.map((row) => {
+            const pct = Math.max(0, Math.min(100, Math.round(row.norm)));
+            return (
+              <div key={row.key} className="grid grid-cols-[72px_minmax(0,1fr)_36px] items-center gap-3 text-xs">
+                <span className="text-[#7A7570] truncate">{row.short}</span>
+                <div className="h-2.5 rounded-full bg-[#E6E2DD] overflow-hidden">
+                  {pct > 0 ? (
                     <div
-                      style={{
-                        background: "#fff",
-                        border: "1px solid #e2e8f0",
-                        borderRadius: 8,
-                        padding: "10px 12px",
-                        boxShadow: "0 4px 12px rgba(15, 23, 42, 0.08)",
-                      }}
-                    >
-                      <div style={{ fontWeight: 600, fontSize: 13, color: "#0f172a" }}>{row.key}</div>
-                      <div style={{ fontSize: 12, color: "#64748b", marginTop: 4 }}>Raw: {detail}</div>
-                      <div style={{ fontSize: 11, color: "#94a3b8", marginTop: 2 }}>
-                        Illustrative bar scale: {row.norm.toFixed(0)} / 100
-                      </div>
-                    </div>
-                  );
-                }}
-              />
-              <Bar dataKey="norm" radius={[0, 6, 6, 0]} maxBarSize={28}>
-                {chartRows.map((_, i) => (
-                  <Cell key={chartRows[i].key} fill={BAR_COLORS[i % BAR_COLORS.length]} />
-                ))}
-              </Bar>
-            </BarChart>
-          </ResponsiveContainer>
+                      className="h-full rounded-full bg-[#14110F] transition-all duration-500"
+                      style={{ width: `${pct}%` }}
+                    />
+                  ) : null}
+                </div>
+                <span className="text-right font-medium text-[#14110F] tabular-nums">{pct}</span>
+              </div>
+            );
+          })}
         </div>
-        <p style={{ margin: "8px 0 0", fontSize: 11, color: "#94a3b8" }}>
-          Bars are normalized for comparison only; the remote model uses raw features with its own weights.
-        </p>
       </div>
     </div>
   );

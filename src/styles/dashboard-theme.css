@@ -1,0 +1,276 @@
+/* Scoped Dashboard Theme (Analysis, Insights, My Portfolio) — matches CredNova Landing */
+.cred-dash-scope {
+  --dash-bg: #F6F4F2;
+  --dash-ink: #111111;
+  --dash-muted: #8A8580;
+  --dash-hairline: rgba(0, 0, 0, 0.06);
+  --dash-accent: #E8703A;
+  --dash-peach: #F7C9B0;
+  --dash-positive: #22A94A;
+  --dash-negative: #D0202F;
+  --dash-card-bg: rgba(255, 255, 255, 0.72);
+  --dash-card-radius: 22px;
+  --dash-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+  --dash-font-display: "Oswald", sans-serif;
+  --dash-font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --wirely-accent: #E8703A;
+  --wirely-accent-gradient-end: #E8703A;
+  --wirely-btn-gradient-start: #111111;
+  --wirely-btn-gradient-end: #111111;
+
+  background-color: var(--dash-bg);
+  color: var(--dash-ink);
+  font-family: var(--dash-font-sans);
+  position: relative;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+/* Soft peach/orange ambient blobs matching the landing page */
+.cred-dash-scope::before {
+  content: "";
+  position: fixed;
+  top: -120px;
+  right: -120px;
+  width: 520px;
+  height: 520px;
+  border-radius: 999px;
+  background: radial-gradient(circle, var(--dash-accent) 0%, var(--dash-peach) 55%, transparent 100%);
+  opacity: 0.35;
+  filter: blur(120px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cred-dash-scope::after {
+  content: "";
+  position: fixed;
+  bottom: -140px;
+  left: -120px;
+  width: 420px;
+  height: 420px;
+  border-radius: 999px;
+  background: radial-gradient(circle, var(--dash-peach) 0%, transparent 75%);
+  opacity: 0.45;
+  filter: blur(120px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cred-dash-scope > * {
+  position: relative;
+  z-index: 1;
+}
+
+.cred-dash-scope .wirely-sidebar {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-right: 1px solid var(--dash-hairline);
+  color: var(--dash-ink);
+}
+
+.cred-dash-scope .wirely-sidebar__title {
+  font-family: var(--dash-font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--dash-ink);
+}
+
+.cred-dash-scope .wirely-sidebar__link {
+  color: var(--dash-muted);
+  border-radius: 999px;
+}
+
+.cred-dash-scope .wirely-sidebar__link--active {
+  background: var(--dash-ink) !important;
+  color: #ffffff !important;
+}
+
+.cred-dash-scope .wirely-sidebar__link--signout {
+  background: #ffffff;
+  border: 1px solid var(--dash-hairline);
+  color: var(--dash-negative) !important;
+  border-radius: 999px;
+}
+
+.cred-dash-scope .wirely-topbar {
+  background: transparent;
+}
+
+.cred-dash-scope .wirely-card,
+.cred-dash-scope .wirely-dashboard-hero,
+.cred-dash-scope .cred-rail-card {
+  background: var(--dash-card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--dash-hairline);
+  border-radius: var(--dash-card-radius);
+  box-shadow: var(--dash-shadow);
+}
+
+.cred-dash-scope .wirely-page-title,
+.cred-dash-scope .wirely-hero__value {
+  font-family: var(--dash-font-display);
+  text-transform: uppercase;
+  color: var(--dash-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.cred-dash-scope .wirely-btn {
+  background: var(--dash-ink);
+  color: #ffffff;
+  border-radius: 999px;
+  height: 44px;
+  border: none;
+}
+
+.cred-dash-scope .wirely-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--dash-shadow);
+}
+
+/* Remove remaining blue/indigo/purple tints inside dashboard & apply scope */
+.cred-dash-scope .text-\[\#6366f1\],
+.cred-dash-scope .text-\[\#5b87b7\],
+.cred-dash-scope .text-\[\#4a6f94\],
+.cred-dash-scope [class*="text-indigo-"],
+.cred-dash-scope [class*="text-blue-"],
+.cred-dash-scope [class*="text-sky-"] {
+  color: var(--dash-ink) !important;
+}
+
+.cred-dash-scope [class*="bg-indigo-"],
+.cred-dash-scope [class*="bg-blue-"],
+.cred-dash-scope [class*="bg-sky-"] {
+  background-color: rgba(247, 201, 176, 0.35) !important;
+  color: var(--dash-ink) !important;
+}
+
+.cred-dash-scope [class*="border-indigo-"],
+.cred-dash-scope [class*="border-blue-"],
+.cred-dash-scope [class*="border-sky-"] {
+  border-color: var(--dash-hairline) !important;
+}
+
+.cred-dash-scope .wirely-pill {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--dash-hairline);
+  border-radius: 999px;
+}
+
+/* Improve your score card: warm peach-to-orange gradient from landing theme + black pill CTA */
+.cred-dash-scope .wirely-cta,
+.cred-dash-scope .cred-cta,
+.cred-dash-scope .cred-cibil-cta {
+  background: linear-gradient(135deg, var(--dash-peach) 0%, var(--dash-accent) 100%) !important;
+  color: var(--dash-ink) !important;
+  border-radius: var(--dash-card-radius) !important;
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  box-shadow: 0 12px 32px rgba(232, 112, 58, 0.18) !important;
+}
+
+.cred-dash-scope .wirely-cta h2,
+.cred-dash-scope .wirely-cta h3,
+.cred-dash-scope .wirely-cta p,
+.cred-dash-scope .cred-cta h2,
+.cred-dash-scope .cred-cta h3,
+.cred-dash-scope .cred-cta p,
+.cred-dash-scope .cred-cibil-cta h2,
+.cred-dash-scope .cred-cibil-cta h3,
+.cred-dash-scope .cred-cibil-cta p {
+  font-family: var(--dash-font-sans) !important;
+  color: var(--dash-ink) !important;
+}
+
+.cred-dash-scope .wirely-cta p,
+.cred-dash-scope .cred-cta p,
+.cred-dash-scope .cred-cibil-cta p {
+  color: rgba(17, 17, 17, 0.78) !important;
+}
+
+.cred-dash-scope .wirely-cta .wirely-btn,
+.cred-dash-scope .wirely-cta button,
+.cred-dash-scope .cred-cta .wirely-btn,
+.cred-dash-scope .cred-cta button,
+.cred-dash-scope .cred-cibil-cta .wirely-btn,
+.cred-dash-scope .cred-cibil-cta button {
+  background: var(--dash-ink) !important;
+  color: #ffffff !important;
+  border-radius: 999px !important;
+}
+
+/* Override remaining indigo/purple in New Application (stepper, progress ring, timeline, Pro Tip) */
+.cred-dash-scope [class*="bg-[#6366f1]"],
+.cred-dash-scope [class*="bg-[#4f46e5]"],
+.cred-dash-scope [class*="bg-[#5B5FEF]"],
+.cred-dash-scope [class*="bg-[#5b5fef]"] {
+  background-color: var(--dash-ink) !important;
+}
+.cred-dash-scope [class*="border-[#6366f1]"],
+.cred-dash-scope [class*="border-[#4f46e5]"],
+.cred-dash-scope [class*="border-[#5B5FEF]"],
+.cred-dash-scope [class*="border-[#5b5fef]"] {
+  border-color: var(--dash-accent) !important;
+}
+.cred-dash-scope [class*="text-[#4f46e5]"],
+.cred-dash-scope [class*="text-[#5B5FEF]"],
+.cred-dash-scope [class*="text-[#5b5fef]"] {
+  color: var(--dash-accent) !important;
+}
+.cred-dash-scope svg circle[stroke="#6366f1"],
+.cred-dash-scope svg circle[stroke="#4f46e5"],
+.cred-dash-scope svg circle[stroke="#5B5FEF"],
+.cred-dash-scope svg circle[stroke="#5b5fef"],
+.cred-dash-scope .wirely-circle-progress-wrap .circle-val {
+  stroke: var(--dash-accent) !important;
+}
+
+.cred-dash-scope .wirely-circle-progress-wrap .circle-bg {
+  stroke: rgba(247, 201, 176, 0.45) !important;
+}
+
+.cred-dash-scope .wirely-step--active .wirely-step__circle,
+.cred-dash-scope .wirely-step--completed .wirely-step__circle,
+.cred-dash-scope .wirely-step__circle--active,
+.cred-dash-scope .wirely-step--on .wirely-step__dot {
+  background: var(--dash-ink) !important;
+  border-color: var(--dash-accent) !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 24px rgba(232, 112, 58, 0.25) !important;
+}
+
+.cred-dash-scope .wirely-stepper__fill {
+  background: var(--dash-accent) !important;
+}
+
+.cred-dash-scope .wirely-profile__text,
+.cred-dash-scope .wirely-profile__text > div:first-child {
+  color: var(--dash-ink) !important;
+}
+
+.cred-dash-scope .wirely-profile__text > div:last-child {
+  color: var(--dash-muted) !important;
+}
+
+/* Illustrative Eligibility dark card: pure ink #111 with orange accent */
+.cred-dash-scope .wirely-dark-card {
+  background: var(--dash-ink) !important;
+  border-radius: var(--dash-card-radius) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.cred-dash-scope .wirely-card__title {
+  font-family: var(--dash-font-display) !important;
+  text-transform: uppercase;
+  color: var(--dash-ink) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cred-dash-scope .wirely-btn,
+  .cred-dash-scope .wirely-card {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+

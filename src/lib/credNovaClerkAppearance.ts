@@ -1,32 +1,32 @@
-/** Clerk theme aligned with CredNova / Wirely UI (same as credit-ai screens) */
+/** Clerk theme aligned with CredNova design tokens */
 export const credNovaClerkAppearance = {
   variables: {
-    colorPrimary: "#5b87b7",
-    colorBackground: "#ffffff",
-    colorText: "#1a2236",
-    colorTextSecondary: "#6b7a90",
-    colorDanger: "#dc2626",
-    colorSuccess: "#4cafb0",
-    colorInputBackground: "rgba(241, 244, 248, 0.95)",
-    colorNeutral: "rgba(180, 190, 210, 0.35)",
-    borderRadius: "12px",
+    colorPrimary: "#14110F",
+    colorBackground: "#FFFFFF",
+    colorText: "#14110F",
+    colorTextSecondary: "#7A7570",
+    colorDanger: "#DC2626",
+    colorSuccess: "#16A34A",
+    colorInputBackground: "#F7F5F2",
+    colorNeutral: "#E6E2DD",
+    borderRadius: "14px",
     fontFamily: '"Inter", system-ui, -apple-system, sans-serif',
   },
   elements: {
     rootBox: "w-full",
-    card: "shadow-[0_4px_24px_rgba(100,120,160,0.1)] border border-white/70 backdrop-blur-md rounded-[20px]",
+    card: "shadow-[0_8px_32px_rgba(120,60,20,0.08)] border border-[#E6E2DD] rounded-[24px]",
     headerTitle: "hidden",
     headerSubtitle: "hidden",
     socialButtonsBlockButton:
-      "border border-[rgba(180,190,210,0.45)] bg-white/80 text-[#1a2236] hover:bg-white",
+      "border border-[#E6E2DD] bg-white text-[#14110F] hover:bg-[#EFEDEA]/60 rounded-[14px]",
     formButtonPrimary:
-      "bg-[#4a6f94] hover:bg-[#3d5d80] text-white shadow-none rounded-[10px] font-medium",
-    footerActionLink: "text-[#5b87b7] font-medium",
+      "bg-[#14110F] hover:bg-[#14110F]/90 text-white shadow-none rounded-full h-[44px] text-[14px] font-medium",
+    footerActionLink: "text-[#14110F] font-medium underline",
     formFieldInput:
-      "rounded-[12px] border border-transparent bg-[rgba(241,244,248,0.95)] text-[#1a2236] focus:ring-2 focus:ring-[rgba(91,135,183,0.25)]",
-    formFieldLabel: "text-[#6b7a90] uppercase text-xs tracking-wide font-semibold",
-    identityPreviewText: "text-[#1a2236]",
-    dividerLine: "bg-[rgba(180,190,210,0.35)]",
-    dividerText: "text-[#6b7a90]",
+      "rounded-[14px] border border-[#E6E2DD] bg-[#F7F5F2] text-[#14110F] h-[48px] focus:ring-2 focus:ring-[#14110F]/40",
+    formFieldLabel: "text-[#14110F] text-[13px] font-medium",
+    identityPreviewText: "text-[#14110F]",
+    dividerLine: "bg-[#E6E2DD]",
+    dividerText: "text-[#7A7570]",
   },
 } as const;

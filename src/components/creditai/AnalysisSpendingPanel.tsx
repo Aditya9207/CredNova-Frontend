@@ -2,7 +2,7 @@ import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
 import type { CreditInsightsResponse } from "@/lib/creditApi";
 import ChartBlocksSkeleton from "./ChartBlocksSkeleton";
 
-const COLORS = ["#4A63E0", "#1FB8A6", "#C6862A", "#D6544C", "#8B6BDE"];
+const COLORS = ["#14110F", "#FF8A4C", "#D4A373", "#8C7A6B", "#FFB38A", "#A89F91"];
 type Props = { insights: CreditInsightsResponse | null; loading: boolean; error: string | null; className?: string };
 
 const DEFAULT_MOCK_SPENDING_CATEGORIES = [
@@ -34,38 +34,44 @@ export default function AnalysisSpendingPanel({ insights, loading, error, classN
   const totalDebit = hasRealData ? insights!.total_debit_tracked_inr : 134600;
 
   return (
-    <section className={`wirely-card w-full p-6 cn-stagger-2 ${className}`}>
+    <section className={`lisso-card w-full cn-stagger-2 ${className}`}>
       <header className="flex flex-wrap justify-between items-baseline gap-2 mb-4">
         <div>
-          <p className="cred-eyebrow mb-1">Spending by category</p>
-          <h2 className="text-lg font-semibold text-[#11213E] m-0">
+          <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#7A7570] mb-1">Spending by category</p>
+          <h2 className="text-lg font-semibold text-[#14110F] m-0">
             {insights?.llm_used ? "Spending & credit insights" : "Statement debit spend"}
           </h2>
         </div>
-        <span className="font-mono text-xs text-[#8190AC] tabular-nums">
+        <span className="text-xs text-[#7A7570] tabular-nums">
           Total tracked ₹{totalDebit.toLocaleString("en-IN", { maximumFractionDigits: 0 })}
         </span>
       </header>
       <div className="flex flex-col md:flex-row items-center gap-6">
-        <div className="w-[220px] h-[220px] shrink-0">
+        <div className="w-[200px] h-[200px] shrink-0 relative">
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
-              <Pie data={rows} dataKey="debits_inr" nameKey="category" cx="50%" cy="50%" innerRadius="58%" outerRadius="82%" paddingAngle={2}>
+              <Pie data={rows} dataKey="debits_inr" nameKey="category" cx="50%" cy="50%" innerRadius="62%" outerRadius="86%" paddingAngle={3}>
                 {rows.map((row, index) => <Cell key={row.category} fill={COLORS[index % COLORS.length]} />)}
               </Pie>
               <Tooltip formatter={(v: number) => [`₹${v.toLocaleString("en-IN")}`, "Spend"]} />
             </PieChart>
           </ResponsiveContainer>
+          <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+            <span className="text-[10px] uppercase tracking-wider text-[#7A7570]">Total</span>
+            <span className="cn-display text-lg font-bold text-[#14110F] tabular-nums">
+              ₹{Math.round(totalDebit / 1000)}k
+            </span>
+          </div>
         </div>
         <div className="flex-1 w-full min-w-0">
           {rows.map((row, index) => (
-            <div key={row.category} className="grid grid-cols-[minmax(0,1fr)_auto_48px] items-center gap-3 py-2 border-b border-[#EEF2F7] last:border-0">
-              <span className="flex items-center gap-2 text-xs text-[#64718A] truncate">
+            <div key={row.category} className="grid grid-cols-[minmax(0,1fr)_auto_48px] items-center gap-3 py-2 border-b border-[#E6E2DD] last:border-0">
+              <span className="flex items-center gap-2 text-xs text-[#7A7570] truncate">
                 <i className="w-2 h-2 rounded-sm shrink-0 inline-block" style={{ backgroundColor: COLORS[index % COLORS.length] }} />
                 {row.category}
               </span>
-              <b className="text-xs font-semibold tabular-nums text-right text-[#11213E]">₹{row.debits_inr.toLocaleString("en-IN")}</b>
-              <em className="text-xs text-[#8190AC] tabular-nums text-right not-italic w-12">{row.pct_of_debit_spend}%</em>
+              <b className="text-xs font-semibold tabular-nums text-right text-[#14110F]">₹{row.debits_inr.toLocaleString("en-IN")}</b>
+              <em className="text-xs text-[#7A7570] tabular-nums text-right not-italic w-12">{row.pct_of_debit_spend}%</em>
             </div>
           ))}
         </div>

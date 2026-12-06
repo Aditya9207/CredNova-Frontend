@@ -27,6 +27,7 @@ import {
 import StatementAnalysisSection from "./StatementAnalysisSection";
 import WorkflowPipelineBanner from "./WorkflowPipelineBanner";
 import ChartBlocksSkeleton from "./ChartBlocksSkeleton";
+import "../../styles/dashboard-theme.css";
 import { WirelyArcGauge } from "./WirelyArcGauge";
 import MobileBottomNav from "./MobileBottomNav";
 
@@ -418,7 +419,7 @@ export default function CreditAIDashboardPage() {
   const { crumb, title: sectionTitle } = sectionMeta[activeSection];
 
   return (
-    <div className="wirely-root wirely-layout">
+    <div className="wirely-root wirely-layout cred-dash-scope">
       {/* Mobile drawer backdrop */}
       {mobileNavOpen && (
         <div className="wirely-drawer-backdrop" onClick={() => setMobileNavOpen(false)} />
