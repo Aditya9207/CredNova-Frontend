@@ -211,7 +211,6 @@ function seededAmount(seed: number, min: number, max: number): number {
 export function buildAggregationOutput(customer: MockCustomer, period: StatementPeriod): AggregationOutput {
   const rows = mockStatementRowCount(period);
   const monthlyIncome = Math.round(customer.annualIncomeInr / 12);
-  const monthlyExpense = Math.round(monthlyIncome * 0.62);
   const tx: MockTransaction[] = Array.from({ length: Math.min(8, rows) }, (_, i) => ({
     date: `2025-${String((i % 12) + 1).padStart(2, "0")}-0${(i % 9) + 1}`,
     narration: i % 3 === 0 ? "UPI/CR SALARY" : i % 3 === 1 ? "ACH DEBIT SIP" : "UPI Dr SWIGGY",

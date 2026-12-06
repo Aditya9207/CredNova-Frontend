@@ -39,5 +39,19 @@
     @apply bg-background text-foreground antialiased;
     overflow-x: hidden;
     max-width: 100vw;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
+}
+
+/* FinTech numeric alignment & subtle card elevation */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.wirely-card {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.wirely-card:hover {
+  transform: translateY(-1px);
 }

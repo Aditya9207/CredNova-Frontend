@@ -13,7 +13,6 @@ import {
 import { CredNovaMark } from "../CredNovaMark";
 import {
   BANK_CSV_PUBLIC_PATH,
-  BANK_EMPLOYEE_MOCK_DB,
   buildAggregationOutput,
   deriveCorrelatedMetrics,
   findMockCustomer,

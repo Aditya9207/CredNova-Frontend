@@ -8,11 +8,11 @@ import LandingPage from "./components/LandingPage";
 import SignUpPage from "./components/SignUpPage";
 import SignInPage from "./components/SignInPage";
 import Redirector from "./components/Redirector";
-import CreditAIApplyPage from "./components/creditai/CreditAIApplyPage";
 import CredNovaMaterialLoader from "./components/creditai/CredNovaMaterialLoader";
 import NotFound from "./components/NotFound";
-import BankEmployeePage from "./components/bankEmployee/BankEmployeePage";
 
+const CreditAIApplyPage = lazy(() => import("./components/creditai/CreditAIApplyPage"));
+const BankEmployeePage = lazy(() => import("./components/bankEmployee/BankEmployeePage"));
 const CreditAIDashboardPage = lazy(() => import("./components/creditai/CreditAIDashboardPage"));
 
 const queryClient = new QueryClient();
@@ -59,7 +59,16 @@ export default function App() {
           path="/bank-employee"
           element={
             <AdminRoute>
-              <BankEmployeePage />
+              <Suspense
+                fallback={
+                  <CredNovaMaterialLoader
+                    title="CredNova"
+                    messages={["Loading underwriter portal…"]}
+                  />
+                }
+              >
+                <BankEmployeePage />
+              </Suspense>
             </AdminRoute>
           }
         />
@@ -74,7 +83,16 @@ export default function App() {
           path="/profile"
           element={
             <ProtectedRoute>
-              <CreditAIApplyPage />
+              <Suspense
+                fallback={
+                  <CredNovaMaterialLoader
+                    title="CredNova"
+                    messages={["Loading application…"]}
+                  />
+                }
+              >
+                <CreditAIApplyPage />
+              </Suspense>
             </ProtectedRoute>
           }
         />
@@ -82,7 +100,16 @@ export default function App() {
           path="/credit-ai"
           element={
             <ProtectedRoute>
-              <CreditAIApplyPage />
+              <Suspense
+                fallback={
+                  <CredNovaMaterialLoader
+                    title="CredNova"
+                    messages={["Loading application…"]}
+                  />
+                }
+              >
+                <CreditAIApplyPage />
+              </Suspense>
             </ProtectedRoute>
           }
         />

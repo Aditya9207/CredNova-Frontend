@@ -15,8 +15,8 @@ export const credNovaClerkAppearance = {
   elements: {
     rootBox: "w-full",
     card: "shadow-[0_4px_24px_rgba(100,120,160,0.1)] border border-white/70 backdrop-blur-md rounded-[20px]",
-    headerTitle: "text-[#1a2236] font-semibold tracking-tight text-2xl",
-    headerSubtitle: "text-[#6b7a90]",
+    headerTitle: "hidden",
+    headerSubtitle: "hidden",
     socialButtonsBlockButton:
       "border border-[rgba(180,190,210,0.45)] bg-white/80 text-[#1a2236] hover:bg-white",
     formButtonPrimary:

@@ -3,10 +3,8 @@ import {
   TrendingUp,
   TrendingDown,
   Zap,
-  ShieldCheck,
   FileText,
   Sparkles,
-  ArrowUpRight,
   Minus,
   CreditCard,
 } from "lucide-react";

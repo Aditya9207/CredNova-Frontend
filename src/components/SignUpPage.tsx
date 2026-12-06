@@ -15,8 +15,8 @@ const SignUpPage = () => {
   }, [isSignedIn, userId, navigate]);
 
   return (
-    <div className="wirely-root wirely-auth-layout">
-      <div className="w-full max-w-md">
+    <div className="wirely-root min-h-screen w-full py-10 px-4 flex flex-col items-center justify-center overflow-y-auto">
+      <div className="w-full max-w-md my-auto">
         <div className="wirely-auth-brand">
           <CredNovaMark className="wirely-auth-brand__mark" />
           <div>

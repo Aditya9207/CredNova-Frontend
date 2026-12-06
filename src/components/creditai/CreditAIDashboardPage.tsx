@@ -7,8 +7,6 @@ import {
   FileText,
   ShieldCheck,
   FolderOpen,
-  Settings,
-  ChevronRight,
   Star,
   Car,
   LayoutDashboard,
@@ -229,6 +227,7 @@ export default function CreditAIDashboardPage() {
   const [activeSection, setActiveSection] = useState<DashboardSection>("analysis");
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [noticeDismissed, setNoticeDismissed] = useState(false);
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [data, setData] = useState<StoredResult | null>(null);
   const [insights, setInsights] = useState<CreditInsightsResponse | null>(null);
@@ -594,18 +593,28 @@ export default function CreditAIDashboardPage() {
 
         <div className="wirely-dashboard-body">
           {/* Document processing feature status banner */}
-          <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200/90 text-amber-950 text-xs sm:text-sm shadow-sm mb-4">
-            <div className="w-8 h-8 rounded-lg bg-amber-100 flex items-center justify-center shrink-0 text-amber-700">
-              <Sparkles size={16} />
+          {!noticeDismissed && (
+            <div className="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200/90 text-amber-950 text-xs sm:text-sm shadow-sm mb-2">
+              <div className="w-7 h-7 rounded-lg bg-amber-100 flex items-center justify-center shrink-0 text-amber-700">
+                <Sparkles size={14} />
+              </div>
+              <div className="flex-1 min-w-0 leading-relaxed">
+                <span className="font-semibold text-amber-900">Feature Notice: </span>
+                Automated document processing and real-time bank statement OCR are currently in development and will be live soon. Full modeled scoring, verified alternative cashflow analytics, and risk benchmarks are actively available below.
+              </div>
+              <span className="shrink-0 text-[11px] px-2.5 py-0.5 rounded-full bg-amber-200/80 text-amber-800 font-semibold uppercase tracking-wider hidden sm:inline-block">
+                In Progress · Live Soon
+              </span>
+              <button
+                type="button"
+                onClick={() => setNoticeDismissed(true)}
+                aria-label="Dismiss notice"
+                className="shrink-0 p-1 rounded-lg text-amber-700 hover:bg-amber-200/60 transition-colors"
+              >
+                <X size={14} />
+              </button>
             </div>
-            <div className="flex-1 min-w-0 leading-relaxed">
-              <span className="font-semibold text-amber-900">Feature Notice: </span>
-              Automated document processing and real-time bank statement OCR are currently in development and will be live soon. Full modeled scoring, verified alternative cashflow analytics, and risk benchmarks are actively available below.
-            </div>
-            <span className="shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-amber-200/80 text-amber-800 font-semibold uppercase tracking-wider hidden sm:inline-block">
-              In Progress · Live Soon
-            </span>
-          </div>
+          )}
 
           <div className={`cred-dashboard-grid cred-dashboard-grid--${activeSection}`}>
           <main className="cred-dashboard-main">
@@ -705,8 +714,8 @@ export default function CreditAIDashboardPage() {
                 </div>
               </div>
 
-              <div>
-                <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">
+              <div className="mt-4">
+                <h3 className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-4">
                   Tailored Action Signals
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -726,18 +735,18 @@ export default function CreditAIDashboardPage() {
             </div>
 
             {/* 2-column cards: Credit Strength Gauge + Eligibility */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="wirely-card flex flex-col justify-between">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+              <div className="wirely-card p-6 h-full flex flex-col justify-between">
                 <div>
                   <h2 className="wirely-card__title" style={{ margin: "0 0 16px", fontSize: 18 }}>
                     Credit Strength Index
                   </h2>
-                  <div className="wirely-arc-wrap my-2">
-                    <WirelyArcGauge percent={arcPercent} />
-                    <div style={{ textAlign: "center", marginTop: 4 }}>
-                      <div className="wirely-arc__pct">{arcPercent}%</div>
-                      {trendInArc ? <div className="wirely-arc__trend">{trendInArc}</div> : null}
-                    </div>
+                </div>
+                <div className="wirely-arc-wrap my-auto py-4 flex flex-col items-center justify-center">
+                  <WirelyArcGauge percent={arcPercent} />
+                  <div style={{ textAlign: "center", marginTop: 8 }}>
+                    <div className="wirely-arc__pct">{arcPercent}%</div>
+                    {trendInArc ? <div className="wirely-arc__trend">{trendInArc}</div> : null}
                   </div>
                 </div>
                 <div className="pt-4 border-t border-slate-100 text-center">
@@ -775,17 +784,17 @@ export default function CreditAIDashboardPage() {
                   </div>
                 </div>
 
-                <div className="wirely-dark-footer mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+                <div className="wirely-dark-footer mt-6 pt-4 border-t border-white/10 flex flex-col gap-3">
                   <span className="text-xs text-slate-300 font-medium">
                     CIBIL {cibilFormLabel} → Alternate Blend
                   </span>
-                  <div className="flex gap-2">
+                  <div className="flex flex-wrap gap-3">
                     {csvHref ? (
-                      <a href={csvHref} target="_blank" rel="noreferrer" className="wirely-btn text-xs py-2 px-3.5 h-auto min-h-0" style={{ textDecoration: "none" }}>
+                      <a href={csvHref} target="_blank" rel="noreferrer" className="wirely-btn flex-1 text-center text-xs py-2.5 px-4 h-auto min-h-0 whitespace-nowrap min-w-[140px]" style={{ textDecoration: "none" }}>
                         Export CSV
                       </a>
                     ) : null}
-                    <button type="button" className="wirely-btn text-xs py-2 px-3.5 h-auto min-h-0" onClick={() => navigate("/credit-ai")}>
+                    <button type="button" className="wirely-btn flex-1 text-xs py-2.5 px-4 h-auto min-h-0 whitespace-nowrap min-w-[140px]" onClick={() => navigate("/credit-ai")}>
                       New Review »
                     </button>
                   </div>
@@ -863,6 +872,9 @@ export default function CreditAIDashboardPage() {
                 statementMetrics={data.statement_metrics}
               />
             </Suspense>
+            <Suspense fallback={<ChartBlocksSkeleton />}>
+              <AnalysisSpendingPanel insights={insights} loading={insightsLoading} error={insightsError} />
+            </Suspense>
           </>
         ) : null}
 
@@ -874,15 +886,6 @@ export default function CreditAIDashboardPage() {
               riskProbability={risk_probability}
               statementRowCount={kpiTxnRows}
             />
-            <Suspense
-              fallback={
-                <div className="wirely-card" style={{ marginTop: 20, padding: 24, textAlign: "center" }}>
-                  <span className="wirely-contact__meta">Loading spending charts…</span>
-                </div>
-              }
-            >
-              <AnalysisSpendingPanel insights={insights} loading={insightsLoading} error={insightsError} />
-            </Suspense>
           </>
         ) : null}
           </main>
@@ -901,7 +904,7 @@ export default function CreditAIDashboardPage() {
                 <h3 style={{ fontSize: 13, fontWeight: 700, letterSpacing: "0.08em", color: "#5b87b7", margin: "0 0 12px" }}>
                   SCORE FACTORS
                 </h3>
-                <ul style={{ margin: 0, paddingLeft: 18, color: "#1a2236", fontSize: 14, lineHeight: 1.55 }}>
+                <ul className="m-0 pl-4 text-[#1a2236] text-[14px] leading-relaxed space-y-2 list-disc">
                   <li>
                     <strong>ML model:</strong> risk band <strong>{risk_level}</strong> (
                     {typeof risk_probability === "number" && !isNaN(risk_probability)
@@ -909,21 +912,27 @@ export default function CreditAIDashboardPage() {
                       : "—"}{" "}
                     estimated risk probability).
                   </li>
-                  {data.statement_analysis.insights.map((t, i) => (
+                  {data.statement_analysis.insights.slice(0, 5).map((t, i) => (
                     <li key={i}>{t}</li>
                   ))}
                 </ul>
               </div>
             ) : null}
-            {activeSection === "insights" ? (
-              <div className="cred-rail-spending-panel">
-                <Suspense fallback={<ChartBlocksSkeleton />}>
-                  <AnalysisSpendingPanel insights={insights} loading={insightsLoading} error={insightsError} />
-                </Suspense>
-              </div>
-            ) : null}
           </aside>
           </div>
+          {activeSection === "analysis" ? (
+            <div className="w-full mt-6" style={{ gridColumn: "1 / -1", maxWidth: "none" }}>
+              <Suspense
+                fallback={
+                  <div className="wirely-card" style={{ padding: 24, textAlign: "center" }}>
+                    <span className="wirely-contact__meta">Loading spending charts…</span>
+                  </div>
+                }
+              >
+                <AnalysisSpendingPanel insights={insights} loading={insightsLoading} error={insightsError} />
+              </Suspense>
+            </div>
+          ) : null}
         </div>
       </div>
 

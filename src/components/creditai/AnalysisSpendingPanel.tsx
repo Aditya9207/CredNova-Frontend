@@ -34,20 +34,20 @@ export default function AnalysisSpendingPanel({ insights, loading, error, classN
   const totalDebit = hasRealData ? insights!.total_debit_tracked_inr : 134600;
 
   return (
-    <section className={`wirely-card cred-category cn-stagger-2 ${className}`}>
-      <header className="flex justify-between items-start mb-4">
+    <section className={`wirely-card w-full p-6 cn-stagger-2 ${className}`}>
+      <header className="flex flex-wrap justify-between items-baseline gap-2 mb-4">
         <div>
           <p className="cred-eyebrow mb-1">Spending by category</p>
-          <h2>{insights?.llm_used ? "Spending & credit insights" : "Statement debit spend"}</h2>
+          <h2 className="text-lg font-semibold text-[#11213E] m-0">
+            {insights?.llm_used ? "Spending & credit insights" : "Statement debit spend"}
+          </h2>
         </div>
-        <div className="text-right">
-          <span className="font-mono text-xs text-[#8190AC] block tabular-nums">
-            Total tracked ₹{totalDebit.toLocaleString("en-IN", { maximumFractionDigits: 0 })}
-          </span>
-        </div>
+        <span className="font-mono text-xs text-[#8190AC] tabular-nums">
+          Total tracked ₹{totalDebit.toLocaleString("en-IN", { maximumFractionDigits: 0 })}
+        </span>
       </header>
-      <div className="cred-category__content">
-        <div className="cred-category__chart">
+      <div className="flex flex-col md:flex-row items-center gap-6">
+        <div className="w-[220px] h-[220px] shrink-0">
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
               <Pie data={rows} dataKey="debits_inr" nameKey="category" cx="50%" cy="50%" innerRadius="58%" outerRadius="82%" paddingAngle={2}>
@@ -57,15 +57,15 @@ export default function AnalysisSpendingPanel({ insights, loading, error, classN
             </PieChart>
           </ResponsiveContainer>
         </div>
-        <div className="cred-category__table">
+        <div className="flex-1 w-full min-w-0">
           {rows.map((row, index) => (
-            <div key={row.category} className="flex justify-between items-center py-2 border-b border-[#EEF2F7] last:border-0">
-              <span className="flex items-center gap-2 text-xs text-[#64718A]">
-                <i className="w-2 h-2 rounded-sm inline-block" style={{ backgroundColor: COLORS[index % COLORS.length] }} />
+            <div key={row.category} className="grid grid-cols-[minmax(0,1fr)_auto_48px] items-center gap-3 py-2 border-b border-[#EEF2F7] last:border-0">
+              <span className="flex items-center gap-2 text-xs text-[#64718A] truncate">
+                <i className="w-2 h-2 rounded-sm shrink-0 inline-block" style={{ backgroundColor: COLORS[index % COLORS.length] }} />
                 {row.category}
               </span>
-              <b className="text-xs font-semibold tabular-nums text-[#11213E]">₹{row.debits_inr.toLocaleString("en-IN")}</b>
-              <em className="text-xs text-[#8190AC] tabular-nums not-italic">{row.pct_of_debit_spend}%</em>
+              <b className="text-xs font-semibold tabular-nums text-right text-[#11213E]">₹{row.debits_inr.toLocaleString("en-IN")}</b>
+              <em className="text-xs text-[#8190AC] tabular-nums text-right not-italic w-12">{row.pct_of_debit_spend}%</em>
             </div>
           ))}
         </div>

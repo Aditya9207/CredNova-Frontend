@@ -17,7 +17,7 @@ function formatInrFull(n: number): string {
 }
 
 function valueFontSize(str: string): number {
-  const len = str.replace(/[₹+\-]/g, "").length;
+  const len = str.replace(/[₹+-]/g, "").length;
   if (len <= 6) return 20;
   if (len <= 9) return 16;
   return 13;
@@ -77,9 +77,6 @@ const MOCK_FALLBACK_ANALYSIS: StatementAnalysis = {
 
 export default function StatementAnalysisSection({
   analysis,
-  riskLevel,
-  riskProbability,
-  statementRowCount = 0,
 }: Props) {
   const [tooltip, setTooltip] = useState<TooltipState>({
     visible: false,
@@ -93,7 +90,7 @@ export default function StatementAnalysisSection({
   const effectiveAnalysis = (analysis?.available && analysis.monthly?.length) ? analysis : MOCK_FALLBACK_ANALYSIS;
   const isMockData = !analysis?.available || !analysis.monthly?.length;
 
-  const { monthly, totals, balance, rental, insights } = effectiveAnalysis;
+  const { monthly, totals, balance, rental } = effectiveAnalysis;
   const maxVal = Math.max(1, ...monthly.flatMap((m) => [m.credits || 0, m.debits || 0]));
   const monthsCount = totals.months_in_chart || monthly.length;
   const monthsLabel = `${monthsCount} ${monthsCount === 1 ? "month" : "months"}`;
@@ -152,6 +149,11 @@ export default function StatementAnalysisSection({
       <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", marginBottom: 16 }}>
         <div className="flex items-center gap-3">
           <h2 className="wirely-card__title" style={{ margin: 0 }}>Statement analysis</h2>
+          {isMockData && (
+            <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
+              Sample data
+            </span>
+          )}
         </div>
         <span className="wirely-kpi__label">From uploaded bank PDF</span>
       </div>
@@ -176,24 +178,29 @@ export default function StatementAnalysisSection({
           </div>
         </div>
 
-        {/* Y-axis */}
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 10, color: "#94a3b8", fontWeight: 500, marginBottom: 4 }}>
-          <span>{formatInrShort(maxVal)}</span>
-          <span>{formatInrShort(maxVal / 2)}</span>
-          <span>₹0</span>
-        </div>
+        {/* Chart body with left Y-axis */}
+        <div className="flex items-stretch gap-3">
+          <div
+            className="tabular-nums flex flex-col justify-between items-end text-[10px] text-[#94a3b8] font-medium shrink-0 py-0.5"
+            style={{ height: CHART_H }}
+          >
+            <span>{formatInrShort(maxVal)}</span>
+            <span>{formatInrShort(maxVal / 2)}</span>
+            <span>₹0</span>
+          </div>
 
-        {/* Bars */}
-        <div
-          style={{
-            display: "flex",
-            alignItems: "flex-end",
-            gap: monthly.length > 8 ? 3 : 6,
-            height: CHART_H,
-            borderBottom: "1px solid rgba(148,163,184,0.12)",
-            paddingBottom: 2,
-          }}
-        >
+          {/* Bars */}
+          <div
+            className="flex-1 min-w-0"
+            style={{
+              display: "flex",
+              alignItems: "flex-end",
+              gap: monthly.length > 8 ? 3 : 8,
+              height: CHART_H,
+              borderBottom: "1px solid rgba(148,163,184,0.12)",
+              paddingBottom: 2,
+            }}
+          >
           {monthly.map((m) => {
             const ch = Math.max(0, Math.round((m.credits / maxVal) * CHART_H));
             const dh = Math.max(0, Math.round((m.debits / maxVal) * CHART_H));
@@ -256,6 +263,7 @@ export default function StatementAnalysisSection({
             );
           })}
         </div>
+        </div>
 
         {/* Month labels */}
         <div style={{ display: "flex", gap: monthly.length > 8 ? 3 : 6, marginTop: 6 }}>
@@ -312,14 +320,7 @@ export default function StatementAnalysisSection({
       </div>
 
       {/* KPI Cards */}
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fill, minmax(148px, 1fr))",
-          gap: 12,
-          marginTop: 16,
-        }}
-      >
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
         {kpiCards.map((card) => {
           const fs = valueFontSize(card.value);
           return (

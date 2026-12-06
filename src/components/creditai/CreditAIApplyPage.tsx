@@ -80,8 +80,6 @@ function computeAgeFromDob(isoDate: string): number | null {
 
 const PAN_REGEX = /^[A-Z]{5}[0-9]{4}[A-Z]{1}$/;
 
-const fieldShell =
-  "flex items-center bg-[#f1f4f8]/95 rounded-xl border border-transparent focus-within:border-[rgba(91,135,183,0.45)] focus-within:ring-[3px] focus-within:ring-[rgba(91,135,183,0.12)] transition-all duration-200";
 const inputCls = "w-full bg-transparent border-none focus:ring-0 py-3.5 px-4 text-[#1a2236] outline-none text-[16px] placeholder:text-[#9aa4b2]";
 const labelCls = "block text-[12px] font-medium uppercase tracking-[1.2px] text-[#94A3B8] mb-2";
 
@@ -1675,6 +1673,11 @@ export default function CreditAIApplyPage() {
             <div className="bg-black/70 text-white text-xs font-semibold px-4 py-2 rounded-full mt-4">
               Align PAN Card within the frame
             </div>
+            {cameraError && (
+              <div className="bg-red-600/90 text-white text-xs font-medium px-4 py-2 rounded-lg max-w-[320px] text-center shadow-lg">
+                {cameraError}
+              </div>
+            )}
             <div className="w-[85vw] max-w-[400px] aspect-[1.58] border-2 border-dashed border-[#5B5FEF] rounded-2xl relative shadow-[0_0_0_9999px_rgba(0,0,0,0.6)]">
               <div className="absolute top-0 left-0 w-6 h-6 border-t-4 border-l-4 border-[#5B5FEF] rounded-tl-lg -mt-[3px] -ml-[3px]"></div>
               <div className="absolute top-0 right-0 w-6 h-6 border-t-4 border-r-4 border-[#5B5FEF] rounded-tr-lg -mt-[3px] -mr-[3px]"></div>

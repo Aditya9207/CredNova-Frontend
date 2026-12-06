@@ -3,6 +3,7 @@ import { useAuth, useUser } from "@clerk/clerk-react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { API_BASE } from "@/lib/apiBase";
 import { toast } from "sonner";
+import CredNovaMaterialLoader from "./creditai/CredNovaMaterialLoader";
 
 export default function Redirector() {
   const { isSignedIn } = useAuth();
@@ -80,14 +81,14 @@ export default function Redirector() {
     };
 
     handleRedirection();
-  }, [isSignedIn, user, navigate]);
+  }, [isSignedIn, user, navigate, searchParams]);
 
   if (loading) {
     return (
-      <div className="wirely-root wirely-loading-screen !flex-col gap-6">
-        <div className="wirely-spinner" />
-        <p className="text-[15px] font-medium text-[#6b7a90]">Setting up your account…</p>
-      </div>
+      <CredNovaMaterialLoader
+        title="CredNova"
+        messages={["Setting up your account…", "Checking your profile…"]}
+      />
     );
   }
 
