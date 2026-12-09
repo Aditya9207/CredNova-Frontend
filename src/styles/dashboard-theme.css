@@ -245,8 +245,15 @@
 }
 
 .cred-dash-scope .wirely-profile__text,
-.cred-dash-scope .wirely-profile__text > div:first-child {
+.cred-dash-scope .wirely-profile__text > div:first-child,
+.cred-dash-scope .wirely-sidebar__profile-section > div:first-child span,
+.cred-dash-scope .wirely-sidebar__profile-section > div:first-child div {
   color: var(--dash-ink) !important;
+}
+
+.cred-dash-scope .wirely-sidebar__link--signout,
+.cred-dash-scope .wirely-sidebar__link--signout * {
+  color: var(--dash-negative) !important;
 }
 
 .cred-dash-scope .wirely-profile__text > div:last-child {

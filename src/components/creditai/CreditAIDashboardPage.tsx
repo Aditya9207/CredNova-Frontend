@@ -485,8 +485,8 @@ export default function CreditAIDashboardPage() {
               }} 
             />
             <div className="wirely-profile__text" style={{ display: isCollapsed ? "none" : "flex", flexDirection: "column", minWidth: 0, overflow: "hidden" }}>
-              <div style={{ fontSize: 13, fontWeight: 600, color: "#ffffff", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{displayName}</div>
-              <div style={{ fontSize: 12, color: "#94a3b8", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{email}</div>
+              <div style={{ fontSize: 13, fontWeight: 600, color: "#111111", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{displayName}</div>
+              <div style={{ fontSize: 12, color: "#64748b", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{email}</div>
             </div>
           </div>
           <button 
